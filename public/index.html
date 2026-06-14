@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Neon | Премиум Праздники</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <div class="nav-logo" onclick="navigateTo('home')">
+                    HOLIDAY<span>NEON</span>
+                </div>
+                <div class="nav-links">
+                    <button class="nav-link" data-page="home">Главная</button>
+                    <button class="nav-link" data-page="services">Услуги</button>
+                    <button class="nav-link" data-page="staff">Команда</button>
+                    <button class="nav-link" data-page="faq">Помощь</button>
+                    <button class="nav-link hidden" data-page="profile" id="profile-link">Личный Кабинет</button>
+                    <button class="nav-link hidden" data-page="admin" id="admin-link">Управление</button>
+                </div>
+                <div class="nav-right">
+                    <div id="auth-buttons">
+                        <button class="btn btn-outline btn-sm" onclick="showAuth('login')">Войти</button>
+                        <button class="btn btn-primary btn-sm" onclick="showAuth('register')">Регистрация</button>
+                    </div>
+                    <div id="user-info" class="hidden">
+                        <div id="user-badge" onclick="navigateTo('profile')" style="cursor:pointer; display: flex; align-items: center; gap: 10px;">
+                            <span id="display-name" style="font-weight: 700; color: var(--primary);"></span>
+                            <div style="width: 32px; height: 32px; background: var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">👤</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="content" class="container" style="padding-bottom: 100px;">
+        <!-- Динамический контент -->
+    </main>
+
+    <main id="content" class="container" style="padding-bottom: 100px;">
+        <!-- Динамический контент -->
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modal-title" style="margin-bottom: 25px; text-align: center;">Вход</h2>
+            <form id="auth-form">
+                <div id="reg-fields" class="hidden">
+                    <div class="form-group"><input type="text" id="reg-full-name" placeholder="Полное Имя"></div>
+                    <div class="form-group"><input type="email" id="reg-email" placeholder="Email"></div>
+                    <div class="form-group"><input type="text" id="reg-phone" placeholder="Телефон"></div>
+                </div>
+                <div class="form-group"><input type="text" id="auth-username" placeholder="Логин (Username)" required></div>
+                <div class="form-group"><input type="password" id="auth-password" placeholder="Пароль" required></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Поехали!</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+                <a href="#" id="auth-switch" style="color: var(--primary);">Сменить режим</a>
+            </p>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="hide('auth-modal')">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px;">
+            <h2 style="margin-bottom: 15px;">Забронировать Праздник</h2>
+            <p id="booking-service-title" style="color: var(--primary); font-weight: 700; margin-bottom: 20px; font-size: 1.2rem;"></p>
+            <form id="booking-form">
+                <input type="hidden" id="booking-service-id">
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px; color: var(--secondary);">Выберите доп. услуги:</h4>
+                    <div id="extras-grid" class="grid" style="grid-template-columns: 1fr 1fr; gap: 15px; font-size: 14px;">
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Ведущий" style="width: 18px; height: 18px;"> 
+                            <span>Ведущий</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="DJ" style="width: 18px; height: 18px;"> 
+                            <span>Диджей</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Фотограф" style="width: 18px; height: 18px;"> 
+                            <span>Фотограф</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Видеограф" style="width: 18px; height: 18px;"> 
+                            <span>Видеограф</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Кейтеринг" style="width: 18px; height: 18px;"> 
+                            <span>Кейтеринг</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Оформление зала" style="width: 18px; height: 18px;"> 
+                            <span>Оформление зала</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Торт" style="width: 18px; height: 18px;"> 
+                            <span>Торт</span>
+                        </label>
+                        <label class="check-item" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" name="extras" value="Трансфер" style="width: 18px; height: 18px;"> 
+                            <span>Трансфер</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <textarea id="booking-comment" placeholder="Ваши пожелания, дата и время..." required style="height: 80px;"></textarea>
+                </div>
+
+                <div style="background: var(--bg-darker); padding: 15px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <span style="color: var(--text-dim);">Доступно бонусов:</span>
+                        <strong id="booking-available-points" style="color: var(--primary);">0</strong>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="number" id="booking-spend-points" value="0" min="0" style="flex: 1; padding: 8px;">
+                        <span style="font-size: 12px; color: var(--text-dim);">Списать</span>
+                    </div>
+                    <p style="font-size: 11px; color: var(--text-dim); margin-top: 10px;">1 бонус = 1 BYN скидки. При заказе вы получите +1 бонус!</p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Заказать Мечту</button>
+            </form>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="hide('booking-modal')">Отмена</button>
+        </div>
+    </div>
+
+    <!-- Service Details Modal (КАРТОЧКА ТОВАРА) -->
+    <div id="service-details-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 800px; padding: 0; overflow: hidden;">
+            <div id="sd-image" style="width: 100%; height: 350px; background-size: cover; background-position: center; position: relative;">
+                <button onclick="hide('service-details-modal')" style="position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.5); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 20px;">×</button>
+            </div>
+            <div style="padding: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                    <div>
+                        <h2 id="sd-title" style="font-size: 2.5rem; margin-bottom: 5px; color: var(--primary);"></h2>
+                        <span id="sd-category" class="badge badge-cyan"></span>
+                    </div>
+                    <div style="text-align: right;">
+                        <div id="sd-price" style="font-size: 2.2rem; font-weight: 900; color: var(--secondary);"></div>
+                        <div style="color: gold; margin-top: 5px;">★★★★★ (4.9)</div>
+                    </div>
+                </div>
+                <p id="sd-desc" style="color: var(--text-dim); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px; border-top: 1px solid var(--border); padding-top: 20px;"></p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                    <div class="card" style="background: var(--bg-darker);">
+                        <h4>✨ Включено в стоимость:</h4>
+                        <ul style="margin-top: 10px; font-size: 14px; color: var(--text-dim); padding-left: 20px;">
+                            <li>Профессиональная команда</li>
+                            <li>Премиум оборудование</li>
+                            <li>Личный менеджер 24/7</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="background: var(--bg-darker);">
+                        <h4>💬 Отзывы клиентов:</h4>
+                        <div id="sd-reviews-list" style="margin-top: 10px; font-size: 13px;">
+                            <p style="font-style: italic; margin-bottom: 5px;">"Все было просто великолепно! Рекомендую!" - Мария</p>
+                            <p style="font-style: italic;">"Незабываемые эмоции, спасибо команде!" - Алексей</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 15px;">
+                    <button id="sd-order-btn" class="btn btn-primary" style="flex: 2; font-size: 1.2rem;">ОФОРМИТЬ ЗАЯВКУ</button>
+                    <button class="btn btn-outline" style="flex: 1;" onclick="hide('service-details-modal')">ЗАКРЫТЬ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Service Modal (Admin) -->
+    <div id="admin-service-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="asm-title" style="margin-bottom: 20px;">Управление Услугой</h2>
+            <form id="admin-service-form">
+                <input type="hidden" id="as-id">
+                <div class="form-group">
+                    <select id="as-category" required style="width:100%; background:var(--bg-darker); color:white; border:1px solid var(--border); padding:10px; border-radius:8px;">
+                        <option value="1">Свадьбы</option>
+                        <option value="2">Корпоративы</option>
+                        <option value="3">Детям</option>
+                        <option value="4">Юбилеи</option>
+                        <option value="5">Выпускные</option>
+                        <option value="6">Шоу</option>
+                        <option value="7">Кейтеринг</option>
+                        <option value="8">Декор</option>
+                    </select>
+                </div>
+                <div class="form-group"><input type="text" id="as-title" placeholder="Название услуги" required></div>
+                <div class="form-group"><textarea id="as-desc" placeholder="Описание" required style="height: 120px;"></textarea></div>
+                <div class="form-group"><input type="text" id="as-price" placeholder="Цена" required></div>
+                <div class="form-group"><input type="text" id="as-img" placeholder="URL картинки" required></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="as-submit">Сохранить</button>
+            </form>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="hide('admin-service-modal')">Отмена</button>
+        </div>
+    </div>
+
+    <!-- Admin Staff Modal -->
+    <div id="admin-staff-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="astm-title" style="margin-bottom: 20px;">Управление Командой</h2>
+            <form id="admin-staff-form">
+                <input type="hidden" id="asf-id">
+                <div class="form-group"><input type="text" id="asf-name" placeholder="Имя Фамилия" required></div>
+                <div class="form-group"><input type="text" id="asf-role" placeholder="Роль (например: Ведущий)" required></div>
+                <div class="form-group"><textarea id="asf-bio" placeholder="Краткая биография" required style="height: 100px;"></textarea></div>
+                <div class="form-group"><input type="text" id="asf-photo" placeholder="URL Фотографии" required></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;" id="asf-submit">Сохранить</button>
+            </form>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="hide('admin-staff-modal')">Отмена</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
